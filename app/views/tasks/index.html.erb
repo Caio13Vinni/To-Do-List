@@ -1,0 +1,77 @@
+<h1>Dashboard de Tarefas</h1>
+
+<div class="new-task">
+  <h2>Criar nova tarefa</h2>
+  <%= form_with(model: @task, local: true) do |f| %>
+    <div>
+      <%= f.label :title, "Título" %><br>
+      <%= f.text_field :title, required: true %>
+    </div>
+    <div>
+      <%= f.label :description, "Descrição" %><br>
+      <%= f.text_area :description %>
+    </div>
+    <div>
+      <%= f.submit "Adicionar Tarefa" %>
+    </div>
+  <% end %>
+</div>
+
+<hr>
+
+<div class="tasks-lists">
+  <div class="pending-tasks">
+    <h2>Tarefas Pendentes</h2>
+    <% @pending_tasks.each do |task| %>
+      <div class="task-item">
+        <strong><%= task.title %></strong>
+        <p><%= task.description %></p>
+        <%= link_to "Marcar como Concluída", toggle_task_path(task), method: :patch %> |
+        <%= link_to "Editar", edit_task_path(task) %> |
+        <%= link_to "Deletar", task_path(task), method: :delete, data: { confirm: "Tem certeza?" } %>
+      </div>
+    <% end %>
+    <% if @pending_tasks.empty? %>
+      <p>Nenhuma tarefa pendente.</p>
+    <% end %>
+  </div>
+
+  <div class="completed-tasks">
+    <h2>Tarefas Concluídas</h2>
+    <% @completed_tasks.each do |task| %>
+      <div class="task-item completed">
+        <strong><%= task.title %></strong>
+        <p><%= task.description %></p>
+        <%= link_to "Marcar como Pendente", toggle_task_path(task), method: :patch %> |
+        <%= link_to "Deletar", task_path(task), method: :delete, data: { confirm: "Tem certeza?" } %>
+      </div>
+    <% end %>
+    <% if @completed_tasks.empty? %>
+      <p>Nenhuma tarefa concluída.</p>
+    <% end %>
+  </div>
+</div>
+
+<style>
+    .tasks-lists {
+        display: flex;
+        gap: 40px;
+        margin-top: 20px;
+    }
+    .tasks-lists > div {
+        width: 50%;
+    }
+    .task-item {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+    }
+    .task-item.completed {
+        background-color: #e0ffe0;
+        text-decoration: line-through;
+    }
+    .new-task {
+        margin-bottom: 30px;
+    }
+</style>
